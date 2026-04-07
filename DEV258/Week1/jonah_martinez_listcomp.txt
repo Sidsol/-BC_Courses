@@ -1,0 +1,20 @@
+listConcatenation       1.5504
+listCompoundAssignment  0.1041
+listAppend              0.0494
+listComprehension       0.0369
+listConstructor         0.0157
+
+Looking at the differences in run time it is pretty stark difference between the concatenation implementation and all the other versions.
+The main thing to know with concatenation is that every iteration creates a new list every iteration which over a long n list would take up
+a lot of space and time to calculate each addition to the list. For the other four implementations I had to do some digging to understand
+what was going on underneath. For the compound operator (+=) python has some underlying optimization which accounts for the improved speed,
+but it still required the creation of multiple temporary objects which can cause slow down with memory constrained devices. The append
+implementation takes advantage of the fact that list are dynamic arrays in python with a set amount of space allocated to them, when ever
+space runs out python doubles the capacity of the array. The list comprehension turns out to be compiled at the C level, and because python
+knows the exact size of the list in advance becaue of the range function it can pre allocate the exact amount of memory, leading to increased
+speed and less wasted memory. The list constructor combines the benefits mentioned fo the list comprehension implementation but removes the 
+overhead of the python loop which massively improves the run time. 
+
+Overall the list comprehension is probably the most easily read implementation and the performance difference isn't very large, so for
+most cases if we need to construct a new list from some function f in a for loop I would definetly gravitate towards the list comprehension
+implementation.
